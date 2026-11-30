@@ -13,6 +13,8 @@ spec:
     - --version_check=false
     # pub/sub and short-lived keys only: no snapshot on shutdown (the root filesystem is read-only)
     - --dbfilename=
+    # dragonfly rejects keys that are not passed in KEYS
+    - --default_lua_flags=allow-undeclared-keys
   authentication:
     passwordFromSecret:
       name: dragonfly
