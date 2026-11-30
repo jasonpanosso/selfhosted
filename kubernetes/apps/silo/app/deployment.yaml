@@ -48,7 +48,7 @@ spec:
                         - silo
                 topologyKey: kubernetes.io/hostname
       containers:
-        - image: ghcr.io/silo-server/silo-server:build-3019@sha256:575fb4dcd9406d2fe958526fe45f0aa7fe395c8c36cacb57ea341b99c436078d
+        - image: ghcr.io/silo-server/silo-server:build-3163@sha256:af74bfb12821307e7d09f0bc3c98280b3851a996415a2edf6e487165351b4431
           name: *app
           # do not use bundled init, run binary directly
           command: [silo]
