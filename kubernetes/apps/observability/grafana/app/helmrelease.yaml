@@ -161,7 +161,7 @@ spec:
       default:
         qui:
           gnetId: 25156
-          revision: 10
+          revision: 11
           datasource:
             - {name: DS_PROMETHEUS, value: Prometheus}
       data:
