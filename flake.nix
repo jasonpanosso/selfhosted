@@ -23,20 +23,20 @@
           src = pkgs.fetchurl (
             {
               x86_64-linux = {
-                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_linux_amd64.zip";
-                sha256 = "c1f0d6b34d8328f963d3b1ad10896fae30a6c6890596190ffef477dab991090f";
+                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.zip";
+                sha256 = "3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba";
               };
               aarch64-linux = {
-                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_linux_arm64.zip";
-                sha256 = "e8febf96590c59f40bda6a3ea152847eebea8ec5efe7a39ba1d53a979e230cb3";
+                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.zip";
+                sha256 = "9ac9aba534832edfa9d667a818841374ec04c3355dd22d746fc3ca66a50f4c6a";
               };
               x86_64-darwin = {
-                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_darwin_amd64.zip";
-                sha256 = "a730409490e1c7e7be358d2a247be7d19406821677ebd75a24ac78bbef1f9276";
+                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_amd64.zip";
+                sha256 = "52cb9745f7d2c0c60429afa2f775c5462345baed6888168c1df42b8ac32d873e";
               };
               aarch64-darwin = {
-                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.10/tofu_1.13.10_darwin_arm64.zip";
-                sha256 = "fa2f3380ed2f1735bb0527a6ee431d8656e8d301e09a969cfc6c5f2885a7b190";
+                url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_arm64.zip";
+                sha256 = "4566b9368d342ea4761705f2b617a05af78fac37970aa9e7b572bd5027c50449";
               };
             }
             .${system}
