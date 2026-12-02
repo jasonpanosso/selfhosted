@@ -201,7 +201,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: *app
-          image: ghcr.io/jasonpanosso/minecraft-rcon-console:2.8.8@sha256:d437357fecc2e6192fa2b375f4ed76e168b1be6b9787f8d775501bdde6fc36ee
+          image: ghcr.io/jasonpanosso/minecraft-rcon-console:2.8.8@sha256:769a21851a40bb7f49a798f38d3fb6baa75b17f7dc7f736f44847917c63d1648
           env:
             - name: RCON_HOST
               value: sunlit-valley-cobblemon.minecraft.svc.cluster.local
