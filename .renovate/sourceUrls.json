@@ -36,6 +36,18 @@
       "extractVersion": "^(?:release-)?(?<version>.+)$"
     },
     {
+      "description": "Chart releases are tagged topolvm-chart-v<version>, app releases v<version> in the same repo",
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["topolvm"],
+      "extractVersion": "^(?:topolvm-chart-v)?(?<version>.+)$"
+    },
+    {
+      "description": "Chart releases are tagged chart-v<version>, app releases v<version> in the same repo",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/stakater/charts/reloader"],
+      "extractVersion": "^(?:chart-v)?(?<version>.+)$"
+    },
+    {
       "description": "Image has no source label, only the jellyfin.org homepage",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/jellyfin/jellyfin"],
