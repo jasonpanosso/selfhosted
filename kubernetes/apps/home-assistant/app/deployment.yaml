@@ -94,7 +94,7 @@ spec:
             name: *app
         - name: auth-oidc
           image:
-            reference: ghcr.io/jasonpanosso/hass-oidc-auth:v1.3.0@sha256:e7c4b742ae7463301dffa07b32aa4ba2a1c2534f69d53c5eb2243c36c70b2b59
+            reference: ghcr.io/jasonpanosso/hass-oidc-auth:v1.4.0@sha256:21dc813131f22fb97d21b94a2515a5aa8a1d8d8e94106143540f418d6f3297ce
             pullPolicy: IfNotPresent
         - name: tmp
           emptyDir: {}
