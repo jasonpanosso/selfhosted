@@ -5,3 +5,7 @@ customization:
       - siderolabs/i915
       # N100 / N355 ship with old microcode
       - siderolabs/intel-ucode
+      # nfsd.ko for the NFS server; the base image has CONFIG_NFSD=m but no module
+      - siderolabs/nfsd
+      # hdd pool (HDD mirror)
+      - siderolabs/zfs

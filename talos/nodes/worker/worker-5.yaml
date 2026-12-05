@@ -1,9 +1,19 @@
 ---
+# TODO: use KernelModuleConfig document for zfs_arc_mac when 1.15 releases
+machine:
+  kernel:
+    modules:
+      - name: zfs
+        parameters:
+          # 4 GiB; the kubelet doesn't count ARC, so cap it explicitly
+          - zfs_arc_max=4294967296
+      - name: nfsd
+---
 # Topton N100
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
 installer:
-  image: factory.talos.dev/metal-installer/4b3cd373a192c8469e859b7a0cfbed3ecc3577c4a2d346a37b0aeff9cd17cdb0:v1.14.7
+  image: factory.talos.dev/metal-installer/36e959e3f66ff4cf6808876bb75c4cb358a86e7d0ad90e13601094279550aeb9:v1.14.7
 provisioning:
   diskSelector:
     match: '"/dev/disk/by-id/nvme-TEAM_TM8FP6256G_TPBF2408060090100857" in disk.symlinks'
@@ -47,3 +57,66 @@ labels:
   network.home.internal/vlan40: "true"
   network.home.internal/vlan30: "true"
   storage.home.internal/topolvm: "true"
+---
+apiVersion: v1alpha1
+kind: NetworkRuleConfig
+name: nfs
+portSelector:
+  ports:
+    - 2049
+  protocol: tcp
+ingress:
+  - subnet: 192.168.20.0/24
+---
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: exports
+mode: 0o644
+contents: |
+  /var/mnt/hdd/media 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
+  /var/mnt/hdd/scratch 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
+---
+# TODO: drop `vers3=n` when 1.15 releases with the nfs-server extension
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: nfs.conf
+mode: 0o644
+contents: |
+  [nfsd]
+  vers3=n
+  udp=n
+  threads=8
+---
+# TODO: replace with nfs-server extension when 1.15 releases.
+# talosctl -n worker-5 restart --namespace taloscontainers nfs-server
+apiVersion: v1alpha1
+kind: ContainerConfig
+name: nfs-server
+image: ghcr.io/jasonpanosso/nfs-server:2.6.4-r6@sha256:c8cfeb723fae15a844e21daa69c82699d78a0306dfda2f1f5b15fbf6dd906ea8
+security:
+  profile: privileged
+network:
+  mode: host
+mounts:
+  - hostPath:
+      source: /etc/exports
+      destination: /etc/exports
+      options: [ro]
+  - hostPath:
+      source: /etc/nfs.conf
+      destination: /etc/nfs.conf
+      options: [ro]
+  - hostPath:
+      source: /var/lib/nfs
+      destination: /var/lib/nfs
+  - hostPath:
+      source: /var/mnt/hdd
+      destination: /var/mnt/hdd
+      options: [rbind]
+dependsOn:
+  paths:
+    - /var/mnt/hdd/media
+    - /var/mnt/hdd/scratch
+    - /var/lib/nfs
+  networks:
+    - addresses
