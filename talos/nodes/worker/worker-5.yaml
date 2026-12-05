@@ -76,6 +76,7 @@ contents: |
   /var/mnt/hdd 192.168.20.0/24(ro,fsid=0,no_subtree_check,mountpoint)
   /var/mnt/hdd/media 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
   /var/mnt/hdd/scratch 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
+  /var/mnt/hdd/kopia 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
 ---
 # TODO: drop `vers3=n` when 1.15 releases with the nfs-server extension
 apiVersion: v1alpha1
@@ -119,6 +120,7 @@ dependsOn:
   paths:
     - /var/mnt/hdd/media
     - /var/mnt/hdd/scratch
+    - /var/mnt/hdd/kopia
     - /var/lib/nfs
   networks:
     - addresses
