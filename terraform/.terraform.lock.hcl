@@ -55,6 +55,7 @@ provider "registry.opentofu.org/cloudflare/cloudflare" {
     "zh:b746bc5455cff876a5609ddfa79cb55c79fa2532fa7c3b073b7df1146716946e",
     "zh:e6396e475cb58c23f1069328251c73435cc61af3d592201024eb66bc54831e88",
     "zh:eb54bc62f198588d0b03c671395e03fdc6500b706b9b9f25b5a535e9c6c65941",
+    "zh:f809ab383cca0a5f83072981c64208cbd7fa67e986a86ee02dd2c82333221e32",
     "zh:fbefd69e28768521d01ced3924f81fb86cfe8179375ab068bf5104ffc304d435",
   ]
 }
@@ -194,5 +195,6 @@ provider "registry.opentofu.org/maxlaverse/bitwarden" {
     "zh:db9abe283bc65e33b12f1a3d5eba7fe25e44a28cd071aa897d562f69c6fc6efa",
     "zh:e8dd135a9a1435fa9db7ea12ecdd961005e3ab6a44fb5d2cee321fa2bb361403",
     "zh:ed20718eefc08f1ca56c9a55ea4b7cec0f321a9a177b3629eb65d87e847b0be7",
+    "zh:f809ab383cca0a5f83072981c64208cbd7fa67e986a86ee02dd2c82333221e32",
   ]
 }
