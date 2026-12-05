@@ -83,6 +83,7 @@ name: nfs.conf
 mode: 0o644
 contents: |
   [nfsd]
+  vers2=n
   vers3=n
   udp=n
   threads=8
