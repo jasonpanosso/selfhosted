@@ -8,8 +8,8 @@ spec:
   accessModes: [ReadWriteOncePod]
   resources:
     requests:
-      storage: 10Gi
-  storageClassName: rook-ceph-block-hdd
+      storage: 1Gi
+  storageClassName: rook-ceph-block
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/persistentvolumeclaim-v1.json
 apiVersion: v1

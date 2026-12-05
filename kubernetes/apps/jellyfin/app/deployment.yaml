@@ -96,8 +96,7 @@ spec:
           persistentVolumeClaim:
             claimName: *app
         - name: cache
-          persistentVolumeClaim:
-            claimName: jellyfin-cache
+          emptyDir: {}
         - name: transcode-cache
           emptyDir:
             sizeLimit: 30Gi
