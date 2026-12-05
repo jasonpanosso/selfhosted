@@ -239,7 +239,6 @@ spec:
             deviceFilter: ^nvme
           - name: worker-5
             devices:
-              - name: /dev/disk/by-id/ata-HGST_HDN724040ALE640_PK1334PEJSXBUS
               - name: /dev/disk/by-id/ata-HGST_HDN724040ALE640_PK1334PEJPGEBS
           - name: worker-8
             devices:
