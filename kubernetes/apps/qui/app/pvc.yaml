@@ -24,21 +24,15 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
   mountOptions:
+    - nfsvers=4.2
+    - hard
     - context=system_u:object_r:ephemeral_t:s0
   claimRef:
     namespace: qui
     name: media
-  csi:
-    driver: rook-ceph.cephfs.csi.ceph.com
-    volumeHandle: media-qui
-    nodeStageSecretRef:
-      name: rook-csi-cephfs-node
-      namespace: rook-ceph
-    volumeAttributes:
-      clusterID: rook-ceph
-      fsName: mediafs
-      staticVolume: "true"
-      rootPath: /
+  nfs:
+    server: 192.168.20.115
+    path: /media
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/persistentvolumeclaim-v1.json
 kind: PersistentVolumeClaim
