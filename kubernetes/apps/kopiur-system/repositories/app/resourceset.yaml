@@ -97,6 +97,30 @@ spec:
             remoteRef:
               key: B2_KOPIUR_<< inputs.app | upper | replace "-" "_" >>_SECRET_ACCESS_KEY
 
+    # hdd/kopia on worker-5.
+    - apiVersion: v1
+      kind: PersistentVolume
+      metadata:
+        name: kopiur-<< inputs.app >>
+        annotations:
+          fluxcd.controlplane.io/prune: disabled
+      spec:
+        accessModes: [ReadWriteMany]
+        capacity:
+          storage: << inputs.capacity | quote >>
+        persistentVolumeReclaimPolicy: Retain
+        storageClassName: ""
+        mountOptions:
+          - nfsvers=4.2
+          - hard
+          - context=system_u:object_r:ephemeral_t:s0
+        claimRef:
+          namespace: << inputs.namespace >>
+          name: kopiur-<< inputs.app >>
+        nfs:
+          server: 192.168.20.115
+          path: /kopia/<< inputs.app >>
+
     - apiVersion: v1
       kind: PersistentVolumeClaim
       metadata:
@@ -106,7 +130,8 @@ spec:
           fluxcd.controlplane.io/prune: disabled
       spec:
         accessModes: [ReadWriteMany]
-        storageClassName: rook-cephfs-hdd
+        storageClassName: ""
+        volumeName: kopiur-<< inputs.app >>
         resources:
           requests:
             storage: << inputs.capacity | quote >>
@@ -241,10 +266,10 @@ spec:
           requests:
             cpu: 100m
             memory: 256Mi
-        # Throwaway volume for deep verification's restore test, on HDD.
+        # Throwaway volume for deep verification's restore test, on local NVMe.
         scratch:
           capacity: << inputs.capacity | quote >>
-          storageClassName: rook-ceph-block-hdd
+          storageClassName: topolvm
       # Re-scan daily so Discovered Snapshot CRs track snapshots written or
       # deleted outside Kopiur (each scan is one short bootstrap Job).
       catalog:
@@ -317,6 +342,30 @@ spec:
             remoteRef:
               key: B2_KOPIUR_<< inputs.app | upper | replace "-" "_" >>_SECRET_ACCESS_KEY
 
+    # hdd/kopia on worker-5
+    - apiVersion: v1
+      kind: PersistentVolume
+      metadata:
+        name: kopiur-<< inputs.app >>
+        annotations:
+          fluxcd.controlplane.io/prune: disabled
+      spec:
+        accessModes: [ReadWriteMany]
+        capacity:
+          storage: << inputs.capacity | quote >>
+        persistentVolumeReclaimPolicy: Retain
+        storageClassName: ""
+        mountOptions:
+          - nfsvers=4.2
+          - hard
+          - context=system_u:object_r:ephemeral_t:s0
+        claimRef:
+          namespace: minecraft
+          name: kopiur-<< inputs.app >>
+        nfs:
+          server: 192.168.20.115
+          path: /kopia/<< inputs.app >>
+
     - apiVersion: v1
       kind: PersistentVolumeClaim
       metadata:
@@ -326,7 +375,8 @@ spec:
           fluxcd.controlplane.io/prune: disabled
       spec:
         accessModes: [ReadWriteMany]
-        storageClassName: rook-cephfs-hdd
+        storageClassName: ""
+        volumeName: kopiur-<< inputs.app >>
         resources:
           requests:
             storage: << inputs.capacity | quote >>
@@ -487,10 +537,10 @@ spec:
         # the servers only run on amd64
         nodeSelector:
           kubernetes.io/arch: amd64
-        # Throwaway volume for deep verification's restore test, on HDD.
+        # Throwaway volume for deep verification's restore test, on local NVMe.
         scratch:
           capacity: << inputs.capacity | quote >>
-          storageClassName: rook-ceph-block-hdd
+          storageClassName: topolvm
       # Re-scan daily so Discovered Snapshot CRs track snapshots written or
       # deleted outside Kopiur (each scan is one short bootstrap Job).
       catalog:
