@@ -73,6 +73,7 @@ kind: EtcFileConfig
 name: exports
 mode: 0o644
 contents: |
+  /var/mnt/hdd 192.168.20.0/24(ro,fsid=0,no_subtree_check,mountpoint)
   /var/mnt/hdd/media 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
   /var/mnt/hdd/scratch 192.168.20.0/24(rw,sync,no_subtree_check,mountpoint)
 ---
