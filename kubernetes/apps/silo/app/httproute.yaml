@@ -14,7 +14,7 @@ spec:
   hostnames:
     - silo.${domain}.${tld}
   rules:
-    # no ExternalAuth: silo has its own login (OIDC plugin) and native apps
+    # no external auth, use silo OIDC
     - filters:
         - type: RequestHeaderModifier
           requestHeaderModifier:
