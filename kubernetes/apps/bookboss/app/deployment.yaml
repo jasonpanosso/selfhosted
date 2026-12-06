@@ -21,16 +21,6 @@ spec:
         app.kubernetes.io/name: *app
     spec:
       automountServiceAccountToken: false
-      # no arm64 support
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: kubernetes.io/arch
-                    operator: In
-                    values:
-                      - amd64
       securityContext:
         runAsUser: 65534
         runAsGroup: 65534
@@ -40,7 +30,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/szinn/bookboss:v0.8.40@sha256:0d900b26739ad4e6385ad0e949ef69bbd8d2ca887939020c9098d6bed974b37b
+        - image: ghcr.io/jasonpanosso/bookboss:v0.8.40@sha256:df5c2618c2715e58ea9809f21c1428a9dcb06df8e0c88eb12eaabfbaf7ee446f
           name: bookboss
           ports:
             - containerPort: &port 8080
