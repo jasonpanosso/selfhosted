@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: zfs-scrub-rules
+spec:
+  groups:
+    - name: zfs-scrub.rules
+      rules:
+        # a failed run already fires KubeJobFailed; this catches the job not running at all
+        - alert: ZfsScrubStale
+          expr: |-
+            time() - kube_cronjob_status_last_successful_time{namespace="kube-system", cronjob="zfs-scrub"} > 35 * 86400
+          for: 1h
+          annotations:
+            summary: >-
+              No successful scrub of ZFS pool hdd in over 35 days
+          labels:
+            severity: warning

@@ -19,3 +19,4 @@ resources:
   - ./snapshot-controller/ks.yaml
   - ./spegel/ks.yaml
   - ./talos-backup/ks.yaml
+  - ./zfs-scrub/ks.yaml
