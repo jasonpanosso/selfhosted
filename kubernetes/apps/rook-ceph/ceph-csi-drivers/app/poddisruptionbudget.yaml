@@ -3,18 +3,6 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: rook-ceph.cephfs.csi.ceph.com-ctrlplugin
-spec:
-  maxUnavailable: 1
-  unhealthyPodEvictionPolicy: AlwaysAllow
-  selector:
-    matchLabels:
-      app: rook-ceph.cephfs.csi.ceph.com-ctrlplugin
----
-# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/poddisruptionbudget-policy-v1.json
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
   name: rook-ceph.rbd.csi.ceph.com-ctrlplugin
 spec:
   maxUnavailable: 1
