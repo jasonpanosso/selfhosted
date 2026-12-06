@@ -1,0 +1,128 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &app slskd
+  labels:
+    app.kubernetes.io/name: *app
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+      annotations:
+        k8s.v1.cni.cncf.io/networks: |-
+          [{"name": "vpn", "namespace": "kube-system", "interface": "net1", "ips": ["192.168.30.11/24"], "mac": "02:00:00:00:30:11"}]
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      nodeSelector:
+        network.home.internal/vlan30: "true"
+      securityContext:
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - image: slskd/slskd:0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
+          name: *app
+          ports:
+            - containerPort: 5030
+              name: http
+          env:
+            - name: TZ
+              value: Etc/UTC
+            - name: SLSKD_USERNAME
+              value: octo
+            - name: SLSKD_NO_HTTPS
+              value: "true"
+            - name: SLSKD_NO_VERSION_CHECK
+              value: "true"
+            # for Octo to write the share list into slskd.yml
+            - name: SLSKD_REMOTE_CONFIGURATION
+              value: "true"
+            - name: SLSKD_DOWNLOADS_DIR
+              value: /music
+            - name: SLSKD_INCOMPLETE_DIR
+              value: /incomplete
+            - name: SLSKD_SHARE_FILTER
+              value: '[\\/]\.octo-;\.octo-tmp$;\.part$;\.tmp$'
+            - name: SLSKD_SHARE_CACHE_RETENTION
+              value: "1440"
+            - name: SLSKD_UPLOAD_SLOTS
+              value: "4"
+            # KiB/s
+            - name: SLSKD_UPLOAD_SPEED_LIMIT
+              value: "1024"
+          envFrom:
+            - secretRef:
+                name: slskd
+          livenessProbe: &probes
+            httpGet:
+              path: /health
+              port: 5030
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe: *probes
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 5030
+            periodSeconds: 5
+            failureThreshold: 24
+          # TODO: rightsize
+          resources:
+            requests:
+              cpu: 50m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /app
+            - name: media
+              mountPath: /music
+              subPath: music
+            - name: media
+              mountPath: /share
+              subPath: music
+              readOnly: true
+            - name: incomplete
+              mountPath: /incomplete
+            # DOTNET_BUNDLE_EXTRACT_BASE_DIR
+            - name: scratch
+              mountPath: /.net
+              subPath: net
+            - name: scratch
+              mountPath: /tmp
+              subPath: tmp
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: *app
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+        - name: incomplete
+          emptyDir:
+            sizeLimit: 20Gi
+        - name: scratch
+          emptyDir: {}

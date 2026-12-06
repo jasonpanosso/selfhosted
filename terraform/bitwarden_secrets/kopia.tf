@@ -16,6 +16,8 @@ locals {
     "matter-server",
     "home-assistant",
     "soju",
+    "navidrome",
+    "octo",
     "sunlit-valley-cobblemon",
     "sunlit-valley",
   ])

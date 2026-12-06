@@ -7,6 +7,7 @@ module "bitwarden_secrets" {
   cloudflare_external_dns_api_token = cloudflare_api_token.external_dns.value
   vpn_firewall_input_ports          = var.vpn_firewall_input_ports
   mam_id                            = var.mam_id
+  vpn_slskd_port                    = var.vpn_slskd_port
 
   b2_bucket_id                      = b2_bucket.backups.bucket_id
   b2_cnpg_access_key_id             = b2_application_key.cnpg.application_key_id

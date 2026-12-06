@@ -61,6 +61,12 @@ variable "mam_id" {
   sensitive   = true
 }
 
+variable "vpn_slskd_port" {
+  description = "VPN forwarded port for slskd's Soulseek listener (DNAT'd to 192.168.30.11)"
+  type        = string
+  sensitive   = true
+}
+
 variable "resend_api_key" {
   description = "Resend API key (sending access), used as the SMTP password"
   type        = string

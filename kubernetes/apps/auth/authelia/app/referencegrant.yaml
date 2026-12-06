@@ -51,6 +51,9 @@ spec:
       namespace: minecraft
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
+      namespace: music
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
       namespace: observability
     - group: gateway.networking.k8s.io
       kind: HTTPRoute

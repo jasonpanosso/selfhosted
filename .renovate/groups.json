@@ -28,6 +28,15 @@
       }
     },
     {
+      "description": "Octo Group: the shim and sonic images must match Octo",
+      "groupName": "Octo",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^ghcr\\.io/winters27/octo/"],
+      "group": {
+        "commitMessageTopic": "{{{groupName}}} group"
+      }
+    },
+    {
       "description": "Containers repo images: group digest-only rebuilds",
       "groupName": "Personal containers repo digests",
       "matchDatasources": ["docker"],

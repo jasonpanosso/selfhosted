@@ -1,0 +1,278 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &app octo
+  labels:
+    app.kubernetes.io/name: *app
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - image: ghcr.io/winters27/octo:2026.12.05@sha256:bd1bc073d0a64b52a9ef9098ebfd6f1e061b2957f1f3ab067656323633a3ed72
+          name: *app
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: TZ
+              value: Etc/UTC
+            - name: Subsonic__Url
+              value: http://navidrome:4533
+            - name: Subsonic__AdminUsername
+              value: admin
+            - name: Subsonic__StorageMode
+              value: Stream
+            - name: Subsonic__DownloadSource
+              value: Soulseek
+            - name: Library__DownloadPath
+              value: /music
+            - name: YouTube__ShimUrl
+              value: http://octo-yt-dlp-shim:8080
+            - name: Soulseek__BaseUrl
+              value: http://slskd:5030
+            - name: Soulseek__Enabled
+              value: "true"
+            - name: Soulseek__Username
+              value: octo
+            - name: Soulseek__WebUrl
+              value: https://slskd.${domain}.${tld}
+            - name: Soulseek__ShareLibrary
+              value: "true"
+            - name: RadioSources__SonicUrl
+              value: http://octo-sonic:8080
+            - name: Updates__Check
+              value: "false"
+          envFrom:
+            - secretRef:
+                name: octo
+          livenessProbe: &probes
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+          readinessProbe: *probes
+          # TODO: rightsize
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+            - name: cover-cache
+              mountPath: /app/config/cover-cache
+            - name: media
+              mountPath: /music
+              subPath: music
+            - name: scratch
+              mountPath: /tmp
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: *app
+        - name: cover-cache
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+        - name: scratch
+          emptyDir: {}
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &app octo-yt-dlp-shim
+  labels:
+    app.kubernetes.io/name: *app
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - image: ghcr.io/winters27/octo-yt-dlp-shim:2026.12.05@sha256:0812214ce6097fbf4f4472649eb953a0fb8377dfdb1be097d1535407871de91c
+          name: *app
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: TZ
+              value: Etc/UTC
+            - name: DOWNLOAD_ROOT
+              value: /music
+            - name: YTDLP_PATH
+              value: /opt/ytdlp/yt-dlp
+            - name: META_DB_PATH
+              value: /var/lib/ytshim/meta.db
+            - name: HOME
+              value: /tmp
+            - name: XDG_CACHE_HOME
+              value: /cache
+          livenessProbe: &probes
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe: *probes
+          # TODO: rightsize
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: media
+              mountPath: /music
+              subPath: music
+            - name: ytdlp-bin
+              mountPath: /opt/ytdlp
+            - name: cache
+              mountPath: /var/lib/ytshim
+              subPath: ytshim
+            - name: cache
+              mountPath: /cache
+              subPath: xdg
+            - name: scratch
+              mountPath: /tmp
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+        - name: ytdlp-bin
+          emptyDir: {}
+        - name: cache
+          emptyDir: {}
+        - name: scratch
+          emptyDir: {}
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &app octo-sonic
+  labels:
+    app.kubernetes.io/name: *app
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: *app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: *app
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      shareProcessNamespace: true
+      securityContext:
+        runAsUser: 65534
+        runAsGroup: 65534
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - image: ghcr.io/winters27/octo-sonic:2026.12.05@sha256:5ccdcaec63117883ecf5ac3267f9b730b8dcc4ae3583bf721d1bf95b93dad2f6
+          name: *app
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: MUSIC_ROOT
+              value: /music
+            - name: ANALYSE_CONCURRENCY
+              value: "1"
+            - name: SONIC_ENABLED
+              value: "true"
+          livenessProbe: &probes
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+          readinessProbe: *probes
+          # TODO: rightsize
+          resources:
+            requests:
+              cpu: 100m
+              memory: 2Gi
+            limits:
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: media
+              mountPath: /music
+              subPath: music
+              readOnly: true
+            - name: scratch
+              mountPath: /tmp
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+        - name: scratch
+          emptyDir: {}
