@@ -12,7 +12,7 @@ spec:
     ingress: true
     egress: true
   ingress:
-    # cilium gateway envoy: web/api and the jellyfin-compatible listener
+    # cilium gateway envoy
     - fromEntities:
         - ingress
       toPorts:
@@ -20,6 +20,8 @@ spec:
             - port: "8080"
               protocol: TCP
             - port: "8096"
+              protocol: TCP
+            - port: "13378"
               protocol: TCP
     # transcode node control plane: config, reports, logs, source grants
     - fromEndpoints:

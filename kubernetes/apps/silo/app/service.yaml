@@ -14,6 +14,9 @@ spec:
     - name: jellyfin
       port: 8096
       targetPort: jellyfin
+    - name: audiobookshelf
+      port: 13378
+      targetPort: audiobookshelf
   selector:
     app.kubernetes.io/name: *app
 ---

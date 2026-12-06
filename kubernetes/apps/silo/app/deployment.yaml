@@ -48,7 +48,7 @@ spec:
                         - silo
                 topologyKey: kubernetes.io/hostname
       containers:
-        - image: ghcr.io/silo-server/silo-server:build-3163@sha256:af74bfb12821307e7d09f0bc3c98280b3851a996415a2edf6e487165351b4431
+        - image: ghcr.io/silo-server/silo-server:build-3332@sha256:d145c63d28fcc596704d0f9f78eff9ac1250554cca3de2d88db5d7ec9f6e036f
           name: *app
           # do not use bundled init, run binary directly
           command: [silo]
@@ -57,6 +57,8 @@ spec:
               name: http
             - containerPort: 8096
               name: jellyfin
+            - containerPort: 13378
+              name: audiobookshelf
           env:
             - name: DATABASE_URL_FILE
               value: /run/secrets/silo/database_url
@@ -102,7 +104,7 @@ spec:
             - name: SILO_JELLYFIN_PUBLIC_URL
               value: https://silo-jellyfin.${domain}.${tld}
             - name: SILO_AUDIOBOOKSHELF_ENABLED
-              value: "false"
+              value: "true"
             - name: SILO_SIGNUP_ENABLED
               value: "false"
             # UDP discovery doesn't cross the gateway
