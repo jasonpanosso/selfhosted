@@ -40,21 +40,6 @@ spec:
           labels:
             severity: warning
 
-        - alert: KopiurRepositoryVolumeFilling
-          expr: |-
-            last_over_time(
-              (max by (namespace, persistentvolumeclaim) (kubelet_volume_stats_used_bytes{persistentvolumeclaim=~"kopiur-.+"}))[7d:1m]
-            )
-              / on (namespace, persistentvolumeclaim)
-            max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_resource_requests_storage_bytes{persistentvolumeclaim=~"kopiur-.+"})
-              > 0.8
-          for: 1h
-          annotations:
-            summary: >-
-              {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} was {{ $value | humanizePercentage }} full at its last kubelet sample
-          labels:
-            severity: warning
-
         # Quick verification runs daily, so a verify older than two days means
         # verification stopped succeeding or stopped running. Individual failed
         # quick/deep runs surface sooner through KubeJobFailed.

@@ -6,7 +6,6 @@ server:
     - path: /media
       name: media
       config:
-        # mediafs root also holds the root-owned ceph-csi "volumes" dir
         rules:
           - includeRootItem: downloads
           - includeRootItem: movies
@@ -29,7 +28,7 @@ server:
   # scratch emptyDir: thumbnails, archive spool and the search index
   cacheDir: /tmp
   cacheDirCleanup: false
-  # match mediafs: nobody:nobody, setgid group-writable directories
+  # match hdd/media: nobody:nobody, setgid group-writable directories
   filesystem:
     createFilePermission: "664"
     createDirectoryPermission: "2775"
