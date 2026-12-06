@@ -21,3 +21,13 @@ spec:
               check /proc/interrupts for a storming line
           labels:
             severity: warning
+
+        - alert: ZfsPoolNotOnline
+          expr: |-
+            absent(node_zfs_zpool_state{kubernetes_node="worker-5", zpool="hdd", state="online"} == 1)
+          for: 5m
+          annotations:
+            summary: >-
+              ZFS pool hdd on worker-5 is not ONLINE; check `zpool status hdd`
+          labels:
+            severity: critical
