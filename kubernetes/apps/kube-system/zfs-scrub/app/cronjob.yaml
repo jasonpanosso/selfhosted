@@ -5,17 +5,14 @@ kind: CronJob
 metadata:
   name: &app zfs-scrub
 spec:
-  # monthly, after Kopiur's offsite replication (~03:00) and quick verify (~04:00)
-  schedule: 0 5 1 * *
+  schedule: 0 5 1 * * # monthly
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
     spec:
-      # a failed scrub or an unhealthy pool fires KubeJobFailed; retrying won't fix either
       backoffLimit: 0
-      # a full scrub of 1.4 TiB takes ~3h
-      activeDeadlineSeconds: 43200
+      activeDeadlineSeconds: 43200 # ~12h
       template:
         metadata:
           labels:
@@ -41,9 +38,9 @@ spec:
               resources:
                 requests:
                   cpu: 10m
-                  memory: 16Mi
+                  memory: 32Mi
                 limits:
-                  memory: 16Mi
+                  memory: 32Mi
               securityContext:
                 privileged: true
                 readOnlyRootFilesystem: true
