@@ -30,7 +30,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/jasonpanosso/bookboss:v0.8.40@sha256:df5c2618c2715e58ea9809f21c1428a9dcb06df8e0c88eb12eaabfbaf7ee446f
+        - image: ghcr.io/szinn/bookboss:v0.8.41@sha256:621c4d2b9b850745e2184d755eb043ab01be324c8b13c90f9345fafdb6c8b822
           name: bookboss
           ports:
             - containerPort: &port 8080
