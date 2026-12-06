@@ -13,6 +13,9 @@ spec:
       targetPort: http
     - name: *app
       port: 8080
+    - name: admin
+      port: 5275
+      targetPort: admin
   selector:
     app.kubernetes.io/name: *app
 ---

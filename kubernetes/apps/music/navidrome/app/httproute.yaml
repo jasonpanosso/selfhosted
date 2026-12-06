@@ -14,18 +14,31 @@ spec:
   hostnames:
     - navidrome.${domain}.${tld}
   rules:
-    # no ExternalAuth
     - filters:
+        - type: ExternalAuth
+          externalAuth:
+            protocol: HTTP
+            backendRef:
+              name: authelia
+              namespace: auth
+              port: 80
+            http:
+              path: /api/authz/ext-authz/
+              allowedHeaders:
+                - accept
+                - cookie
+                - x-forwarded-proto
+                - x-requested-with
+              allowedResponseHeaders:
+                - Remote-User
+                - Remote-Name
+                - Remote-Groups
+                - Remote-Email
         - type: RequestHeaderModifier
           requestHeaderModifier:
             set:
               - name: X-Forwarded-For
                 value: "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"
-            remove:
-              - Remote-User
-              - Remote-Name
-              - Remote-Groups
-              - Remote-Email
         - type: ResponseHeaderModifier
           responseHeaderModifier:
             set:

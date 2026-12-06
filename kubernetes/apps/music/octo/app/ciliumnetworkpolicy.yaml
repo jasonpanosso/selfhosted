@@ -19,6 +19,9 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
+            # octo admin dashboard
+            - port: "5275"
+              protocol: TCP
   egress:
     - toEndpoints:
         - matchLabels:

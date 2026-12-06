@@ -46,6 +46,10 @@ spec:
               value: "false"
             - name: ND_AGENTS
               value: deezer,listenbrainz
+            - name: ND_EXTAUTH_TRUSTEDSOURCES
+              value: 192.168.20.0/24,10.244.0.0/16
+            - name: ND_EXTAUTH_LOGOUTURL
+              value: https://auth.${domain}.${tld}/logout
             # Navidrome errors past 50,000 songs?
             - name: ND_DEVOFFSETOPTIMIZE
               value: "1073741824"

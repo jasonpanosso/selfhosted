@@ -35,9 +35,16 @@ spec:
           ports:
             - containerPort: 8080
               name: http
+            - containerPort: 5275
+              name: admin
           env:
             - name: TZ
               value: Etc/UTC
+            # dashboard only on its own port (octo. behind Authelia), refused on 8080 (music.)
+            - name: Admin__Port
+              value: "5275"
+            - name: Admin__SignIn
+              value: "off"
             - name: Subsonic__Url
               value: http://navidrome:4533
             - name: Subsonic__AdminUsername
