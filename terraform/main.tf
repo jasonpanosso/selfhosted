@@ -24,6 +24,7 @@ module "bitwarden_secrets" {
   hardcover_api_key            = var.hardcover_api_key
   theintrodb_api_key           = var.theintrodb_api_key
   openrouter_api_key           = var.openrouter_api_key
+  acoustid_api_key             = var.acoustid_api_key
 }
 
 module "cluster_secrets" {

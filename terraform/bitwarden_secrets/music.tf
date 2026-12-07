@@ -52,3 +52,10 @@ resource "bitwarden-secrets_secret" "vpn_slskd_port" {
   project_id = bitwarden_project.this.id
   note       = "VPN forwarded port for slskd's Soulseek listener"
 }
+
+resource "bitwarden-secrets_secret" "acoustid_api_key" {
+  key        = "ACOUSTID_API_KEY"
+  value      = var.acoustid_api_key
+  project_id = bitwarden_project.this.id
+  note       = "AcoustID application key, Octo's own lookup lane (Soulseek__AcoustIdApiKey)"
+}
