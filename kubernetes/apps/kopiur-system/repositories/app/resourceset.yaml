@@ -61,12 +61,10 @@ spec:
       app: navidrome
       capacity: 5Gi
       compressor: zstd
-      bootstrap: true
     - namespace: music
       app: octo
       capacity: 5Gi
       compressor: zstd
-      bootstrap: true
   # Populator Restores stay unready until a PVC claims them, so health is
   # reported by Kopiur's own alerts rather than by waiting here.
   wait: false
