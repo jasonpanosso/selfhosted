@@ -23,7 +23,6 @@ spec:
       app: chaptarr
       capacity: 5Gi
       compressor: zstd
-      bootstrap: true
     - namespace: servarr
       app: prowlarr
       capacity: 1Gi
