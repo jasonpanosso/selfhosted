@@ -63,6 +63,9 @@ spec:
               value: "true"
             - name: Soulseek__Username
               value: octo
+            # checks callers ip, only VPN has forward
+            - name: Soulseek__CheckListenPort
+              value: "false"
             - name: Soulseek__WebUrl
               value: https://slskd.${domain}.${tld}
             - name: Soulseek__ShareLibrary
