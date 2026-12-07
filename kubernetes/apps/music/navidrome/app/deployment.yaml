@@ -65,13 +65,12 @@ spec:
             timeoutSeconds: 1
             failureThreshold: 3
           readinessProbe: *probes
-          # TODO: rightsize
           resources:
             requests:
               cpu: 50m
-              memory: 512Mi
+              memory: 768Mi
             limits:
-              memory: 512Mi
+              memory: 768Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

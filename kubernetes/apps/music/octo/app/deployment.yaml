@@ -176,13 +176,12 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
           readinessProbe: *probes
-          # TODO: rightsize
           resources:
             requests:
-              cpu: 100m
-              memory: 1Gi
+              cpu: 25m
+              memory: 640Mi
             limits:
-              memory: 1Gi
+              memory: 640Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -261,13 +260,12 @@ spec:
             timeoutSeconds: 1
             failureThreshold: 3
           readinessProbe: *probes
-          # TODO: rightsize
           resources:
             requests:
-              cpu: 100m
-              memory: 2Gi
+              cpu: 25m
+              memory: 512Mi
             limits:
-              memory: 2Gi
+              memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
