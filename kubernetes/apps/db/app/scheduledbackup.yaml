@@ -5,8 +5,8 @@ kind: ScheduledBackup
 metadata:
   name: pgcluster
 spec:
-  # daily @ midnight
-  schedule: "0 0 0 * * *"
+  # daily @ 09:00 UTC (4 AM EST / 5 AM EDT)
+  schedule: "0 0 9 * * *"
   immediate: true
   backupOwnerReference: cluster
   pluginConfiguration:
