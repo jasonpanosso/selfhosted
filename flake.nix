@@ -105,20 +105,20 @@
           src = pkgs.fetchurl (
             {
               x86_64-linux = {
-                url = "https://dl.k8s.io/release/v1.36.7/bin/linux/amd64/kubectl";
-                sha256 = "b08f96b43904747897fe569b3c51056b00ddfc67847f6db1bf9fe0c9583a2d26";
+                url = "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl";
+                sha256 = "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8";
               };
               aarch64-linux = {
-                url = "https://dl.k8s.io/release/v1.36.7/bin/linux/arm64/kubectl";
-                sha256 = "4e83edb4cc75beae9dc7cfb42be71899d5397a7b6a2384fbe1ae163d4f544aaf";
+                url = "https://dl.k8s.io/release/v1.37.4/bin/linux/arm64/kubectl";
+                sha256 = "266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871";
               };
               x86_64-darwin = {
-                url = "https://dl.k8s.io/release/v1.36.7/bin/darwin/amd64/kubectl";
-                sha256 = "ca582ece9c1156578698c903ea6c3da015da753b3206e1274cbaa2be86d1545b";
+                url = "https://dl.k8s.io/release/v1.37.4/bin/darwin/amd64/kubectl";
+                sha256 = "c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410";
               };
               aarch64-darwin = {
-                url = "https://dl.k8s.io/release/v1.36.7/bin/darwin/arm64/kubectl";
-                sha256 = "a6d4cd1d1b3806b152595637d3925f9cf349ce40e1809298829aba7670f6d4e9";
+                url = "https://dl.k8s.io/release/v1.37.4/bin/darwin/arm64/kubectl";
+                sha256 = "8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70";
               };
             }
             .${system}
