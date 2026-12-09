@@ -13,7 +13,7 @@ machine:
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
 installer:
-  image: factory.talos.dev/metal-installer/36e959e3f66ff4cf6808876bb75c4cb358a86e7d0ad90e13601094279550aeb9:v1.14.7
+  image: factory.talos.dev/metal-installer/36e959e3f66ff4cf6808876bb75c4cb358a86e7d0ad90e13601094279550aeb9:v1.14.8
 provisioning:
   diskSelector:
     match: '"/dev/disk/by-id/nvme-TEAM_TM8FP6256G_TPBF2408060090100857" in disk.symlinks'
