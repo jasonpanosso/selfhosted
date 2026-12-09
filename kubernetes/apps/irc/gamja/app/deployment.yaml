@@ -63,7 +63,7 @@ spec:
         # upstream's gamja image: kimchi plus the built files under /gamja
         - name: gamja
           image:
-            reference: codeberg.org/emersion/gamja:v1.0.0-beta.11@sha256:9650c193b9148c6f68a920d7e066a8507a30e3cb1b8bee5dfd0496b5bee75759
+            reference: codeberg.org/emersion/gamja:v1.0.0-beta.11@sha256:48aa0662c095c5ee77e5e4f7cdb79d5b17c0831f60c920b3b12b52edd064e364
             pullPolicy: IfNotPresent
         - name: caddy-data
           emptyDir: {}
