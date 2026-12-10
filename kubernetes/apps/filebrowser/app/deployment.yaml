@@ -29,7 +29,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/gtsteffaniak/filebrowser:2.2.0-beta@sha256:20b903c5099e435f432ea7d7281db9f51743707e5e56fed3915945777afeb8d4
+        - image: ghcr.io/gtsteffaniak/filebrowser:2.2.1-beta@sha256:166f132acb1831529390371d52146a30360cf02acea126b96f5855aa94cdae7c
           name: *app
           # filebrowser chmods what it creates directly, but parent dirs made
           # during uploads go through the umask; match the media apps' 0002
