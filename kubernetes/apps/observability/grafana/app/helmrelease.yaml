@@ -167,7 +167,7 @@ spec:
       data:
         cloudnative-pg:
           gnetId: 20417
-          revision: 4
+          revision: 5
           datasource:
             - {name: DS_PROMETHEUS, value: Prometheus}
       network:
