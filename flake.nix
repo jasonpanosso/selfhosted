@@ -78,20 +78,20 @@
           src = pkgs.fetchurl (
             {
               x86_64-linux = {
-                url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-amd64";
-                sha256 = "823deb86e20d79f08d000b266e63e4bffc772ee80364ce405bad5659bcacfb18";
+                url = "https://github.com/siderolabs/talos/releases/download/v1.14.8/talosctl-linux-amd64";
+                sha256 = "cb13f4841d9c41763bf5e95a8a069bfac5d5e914bb99d4d0f3d53ce3b63a7ece";
               };
               aarch64-linux = {
-                url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-linux-arm64";
-                sha256 = "b5537c9e59ab60c763bee9ab476bf936ecd400799ff670e1f1e8e19182f8233a";
+                url = "https://github.com/siderolabs/talos/releases/download/v1.14.8/talosctl-linux-arm64";
+                sha256 = "8ccbb38dce92262f72f1f520b19c64c1f74cae9f21e3419f86aaf170cb0083b0";
               };
               x86_64-darwin = {
-                url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-darwin-amd64";
-                sha256 = "a3e375d001ea04e9b4161eb9976ab14abd4e77957e9b6d33e894a41a7c6152eb";
+                url = "https://github.com/siderolabs/talos/releases/download/v1.14.8/talosctl-darwin-amd64";
+                sha256 = "45f25aa82328709acdc8e7533bce798a978dc3bcc04776a42f1662fedb33f983";
               };
               aarch64-darwin = {
-                url = "https://github.com/siderolabs/talos/releases/download/v1.14.7/talosctl-darwin-arm64";
-                sha256 = "7eb6696ead7f6b1a2451fc50f022f4634cdaf7298af963e13c290c5583e185b9";
+                url = "https://github.com/siderolabs/talos/releases/download/v1.14.8/talosctl-darwin-arm64";
+                sha256 = "36d7d40bed75ce03e9a8e78b782b7d56b75d819fe2fe27447388149e4ab83c84";
               };
             }
             .${system}
