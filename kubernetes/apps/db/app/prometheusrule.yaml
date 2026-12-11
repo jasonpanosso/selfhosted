@@ -198,12 +198,17 @@ spec:
             namespace: db
             cnpg_cluster: pgcluster
 
+        # last failure newer than last success = archiver is stuck retrying
         - alert: CNPGWALArchivingFailing
           expr: |
-            sum(increase(cnpg_pg_stat_archiver_failed_count{namespace="db", pod=~"pgcluster-([1-9][0-9]*)$"}[1h])) >= 3
+            max(
+              cnpg_pg_stat_archiver_last_failed_time{namespace="db", pod=~"pgcluster-([1-9][0-9]*)$"}
+                - cnpg_pg_stat_archiver_last_archived_time{namespace="db", pod=~"pgcluster-([1-9][0-9]*)$"}
+            ) > 0
+          for: 10m
           annotations:
             summary: >-
-              db/pgcluster failed to archive WAL to B2 {{ $value }} times in the last hour
+              db/pgcluster has been failing to archive WAL to B2 for over 10 minutes
           labels:
             severity: warning
             namespace: db
