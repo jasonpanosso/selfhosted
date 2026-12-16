@@ -29,7 +29,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: docker.io/chaptarr/chaptarr:0.9.1001@sha256:125405b7841eb6a316f9273b9ca6a15ee1b6367677d56920b0bc11a11eecbdbf
+        - image: docker.io/chaptarr/chaptarr:0.9.1002@sha256:89dc0a584ce2d6628b68a016c8ef3614aa3d38afb26232dba6f1be15e1770280
           name: *app
           env:
             - name: CHAPTARR__AUTH__APIKEY
