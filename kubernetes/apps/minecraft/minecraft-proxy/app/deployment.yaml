@@ -197,7 +197,7 @@ spec:
           emptyDir: {}
         - name: velocity
           image:
-            reference: ghcr.io/jasonpanosso/velocity:v4.4.0@sha256:b2ecdf9189f64228e8d10e37ad77c558c06a1aa98e8dd699b46a980efd55a177
+            reference: ghcr.io/jasonpanosso/velocity:v4.4.1@sha256:133e65ac8816f54e023945aa94f7876253b666fea923bc52849be63837604a6a
             pullPolicy: IfNotPresent
         - name: plugins
           emptyDir: {}
