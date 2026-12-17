@@ -219,7 +219,7 @@ spec:
             pullPolicy: IfNotPresent
         - name: velocity-scoreboard-api-jar
           image:
-            reference: ghcr.io/jasonpanosso/velocity-scoreboard-api:2.1.2@sha256:b7d7e41669e06e31962d981b4d9bc84038885a52e3ae42bb585c163ceb0acd36
+            reference: ghcr.io/jasonpanosso/velocity-scoreboard-api:2.1.3@sha256:91cc0f47c2d755afe33e5bcde632e85758e07827fddef0020fe0e7d36473285f
             pullPolicy: IfNotPresent
         - name: tmp
           emptyDir: {}
