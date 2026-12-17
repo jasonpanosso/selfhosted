@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 15.3.0
-    digest: sha256:659abde8f41761764952d094c9664805418bc16abe9aa65776d606039e2e6123
+    tag: 15.4.0
+    digest: sha256:8d36e6e61f8ff47636c58ba6f1407f4be29fd2d0d462e94fd05fae72e736ae39
   url: oci://ghcr.io/grafana-community/helm-charts/grafana
