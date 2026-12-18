@@ -215,7 +215,7 @@ spec:
             pullPolicy: IfNotPresent
         - name: tab-jar
           image:
-            reference: ghcr.io/jasonpanosso/tab-velocity:6.2.1@sha256:d51989069fee4f42130448973aa031b4f43b4184b2b330521b59f658c79c146a
+            reference: ghcr.io/jasonpanosso/tab-velocity:6.3.0@sha256:ff818f6e864373e813fde7d8efa47cfc9d80a5fe9c52b6adda9aec95dee1064f
             pullPolicy: IfNotPresent
         - name: velocity-scoreboard-api-jar
           image:
