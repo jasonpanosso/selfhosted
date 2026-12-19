@@ -30,7 +30,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/winters27/octo:2026.12.14@sha256:bc821e6728d9a0f6a361b4e885e568e80d144ff0bff8942b1bddde719be8695c
+        - image: ghcr.io/winters27/octo:2026.12.18@sha256:50248ce9a5d060d58efc469ac49766f92b07a4a27da62273915b3a4d321f50ed
           name: *app
           ports:
             - containerPort: 8080
@@ -149,7 +149,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/winters27/octo-yt-dlp-shim:2026.12.14@sha256:9893a6a7905becc9d9aa812c1759aec8f14719da5190b4bfd990b81630e230ed
+        - image: ghcr.io/winters27/octo-yt-dlp-shim:2026.12.18@sha256:6018d31e36f53bff93ed6b223894206189e65e8339784b3e2d209a7854c82a5d
           name: *app
           ports:
             - containerPort: 8080
@@ -240,7 +240,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: ghcr.io/winters27/octo-sonic:2026.12.14@sha256:e47c2e24e93ad3ec21685a760493a910e3268a981305c03d63a47b2ddbed0010
+        - image: ghcr.io/winters27/octo-sonic:2026.12.18@sha256:210eb3e3a5091dd02f79f4728d12e09a4d4c9763c96998ba0e94496090726777
           name: *app
           ports:
             - containerPort: 8080
