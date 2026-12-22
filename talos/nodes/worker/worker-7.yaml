@@ -3,7 +3,7 @@
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
 installer:
-  image: factory.talos.dev/metal-installer/8059f8ce5f11c04f10ff13ff63a59d943db5eaef7915eb3ad06b90938250a99a:v1.14.8
+  image: factory.talos.dev/metal-installer/8059f8ce5f11c04f10ff13ff63a59d943db5eaef7915eb3ad06b90938250a99a:v1.14.9
 provisioning:
   diskSelector:
     match: '"/dev/disk/by-id/nvme-Patriot_M.2_P300_256GB_P300IDBB24110706005" in disk.symlinks'
