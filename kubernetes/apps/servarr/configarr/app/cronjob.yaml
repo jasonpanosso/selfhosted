@@ -29,7 +29,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: *app
-              image: ghcr.io/raydak-labs/configarr:1.44.1@sha256:9f4a388db32a904df74cff95d455cc993e848a748923c841797bbcc542d3b227
+              image: ghcr.io/raydak-labs/configarr:1.44.2@sha256:e7dcbeaff38558c27da0f7544609912a75e7ec56cb8cbf32cb14f115d5cf0b27
               env:
                 - name: TZ
                   value: Etc/UTC
