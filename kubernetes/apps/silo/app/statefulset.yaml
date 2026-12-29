@@ -34,7 +34,7 @@ spec:
         - name: gpu
           resourceClaimTemplateName: silo-gpu
       containers:
-        - image: ghcr.io/silo-server/silo-server:build-3602@sha256:8990ea8b3d10f385777f1414b5e83cba84cabd57643422a1d974b4a42c5d3c7a
+        - image: ghcr.io/silo-server/silo-server:build-3991@sha256:67bdd3b9fcacb1be1b3b9da508e414dcff093d10e89aa1d5f5a3c990077acde7
           name: *app
           # do not use bundled init, run binary directly
           command: [silo]
