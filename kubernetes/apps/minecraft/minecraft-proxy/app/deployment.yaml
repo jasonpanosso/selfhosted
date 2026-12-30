@@ -211,7 +211,7 @@ spec:
             pullPolicy: IfNotPresent
         - name: minimotd-jar
           image:
-            reference: ghcr.io/jasonpanosso/minimotd-velocity:v2.2.5@sha256:cebc738f11b1fd544dfa8789eacb4f721f19ff1ab90b0e4e97624d54bf386634
+            reference: ghcr.io/jasonpanosso/minimotd-velocity:v2.4.0@sha256:0ff08d45fa754c52176bd11da12e5447eb3159a82ed2338ed87394357dd1dfee
             pullPolicy: IfNotPresent
         - name: tab-jar
           image:
